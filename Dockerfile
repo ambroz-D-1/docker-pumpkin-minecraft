@@ -15,8 +15,7 @@ ENV DEBIAN_FRONTEND noninteractive
 RUN apt-get -y update && \
     apt-get -y install \
         software-properties-common \
-        curl \
-        openjdk-18-jdk-headless
+        curl
 
 # Load in all of our config files.
 ADD ./scripts/start /start
