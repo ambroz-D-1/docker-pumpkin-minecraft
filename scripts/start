@@ -5,15 +5,9 @@
 
 cd /data/
 
-if [ ! -f /data/minecraft_server.jar ]
+if [ ! -f /data/pumpkin-X64-Linux ]
 then
-    curl "https://piston-data.mojang.com/v1/objects/8399e1211e95faa421c1507b322dbeae86d604df/server.jar" -o /data/minecraft_server.jar
+    curl "https://github.com/Pumpkin-MC/Pumpkin/releases/latest/download/pumpkin-X64-Linux" -o /data/pumpkin-X64-Linux
 fi
 
-if [ ! -f /data/eula.txt ]
-then
-    echo "eula=true" > /data/eula.txt
-fi
-
-java -Xmx2G -jar minecraft_server.jar --nogui
-
+./pumpkin-X64-Linux
