@@ -9,7 +9,7 @@
 FROM ubuntu:22.04
 
 # Make sure we don't get notifications we can't answer during building.
-ENV DEBIAN_FRONTEND noninteractive
+ENV DEBIAN_FRONTEND=noninteractive
 
 # Download and install the required dependencies
 RUN apt-get -y update && \
