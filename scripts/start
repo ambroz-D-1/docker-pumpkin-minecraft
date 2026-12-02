@@ -1,13 +1,26 @@
 #!/bin/bash
 # -----------------------------------------------------------------------------
-# docker-minecraft /start script
+# docker-pumpkin-minecraft /start script
 # -----------------------------------------------------------------------------
+set -e 
 
+# check cpu architecture
+case "$(uname -m)" in
+    x86_64) BIN=pumpkin-X64-Linux ;;
+    arm64) BIN=pumpkin-ARM64-Linux ;;
+    aarch64) BIN=pumpkin-ARM64-Linux ;;
+    *) echo "Unrecognized architecture: $(uname -m)"; exit 1 ;;
+esac
+
+# go to working directory
 cd /data/
 
-if [ ! -f /data/pumpkin-X64-Linux ]
+# download server binary if not present or if it's an empty file
+if [ ! -s /data/$BIN ]
 then
-    curl "https://github.com/Pumpkin-MC/Pumpkin/releases/latest/download/pumpkin-X64-Linux" -o /data/pumpkin-X64-Linux
+    curl -fL "https://github.com/Pumpkin-MC/Pumpkin/releases/latest/download/$BIN" -o "/data/$BIN.tmp"
+    mv "/data/$BIN.tmp" "/data/$BIN"
 fi
 
-./pumpkin-X64-Linux
+chmod +x "$BIN"
+exec "./$BIN"

@@ -1,0 +1,31 @@
+services:
+  minecraft:
+    build: .
+    ports:
+    - "${JAVA_PORT:-25565}:25565"
+    - "${BEDROCK_PORT:-19132}:19132"
+
+    volumes:
+    - minecraft-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/25565' || exit 1"]
+      interval: ${HC_POLL_INTERVAL:-15s}
+      timeout: ${HC_POLL_TIMEOUT:-5s}
+      retries: ${HC_POLL_RETRIES:-3}
+      start_period: ${HC_POLL_START:-20s}
+
+  playit:
+    depends_on:
+      minecraft: 
+        condition: service_healthy
+    image: ghcr.io/playit-cloud/playit-agent:1.0
+    network_mode: host
+    env_file: ${PLAYIT_ENV_PATH:-env/playit.env}
+
+volumes:
+  minecraft-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${LOCAL_MOUNT_PATH:-/Volumes/minecraft-data} # must be the absolute host path and already exist

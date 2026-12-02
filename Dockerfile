@@ -23,8 +23,11 @@ ADD ./scripts/start /start
 # Fix all permissions
 RUN chmod +x /start
 
-# 25565 is for minecraft
+# 25565 is for minecraft java
 EXPOSE 25565
+
+# 19132 is for minecraft bedrock
+EXPOSE 19132
 
 # /data contains static files and database
 VOLUME ["/data"]
