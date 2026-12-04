@@ -3,8 +3,8 @@
 A nice and easy way to get a Pumpkin-MC server and Playit Agent up and running using docker. For
 help on getting started with docker see the [official getting started guide][0].
 For more information on Minecraft and check out it's [website][1].
-If you want to learn more about Pumpkin-MC you can do so on the project's [website] [2].
-If you don't know what a Playit Agent is you can learn all about it [here] [3].
+If you want to learn more about Pumpkin-MC you can do so on the [project's website][2].
+If you don't know what a Playit Agent is you can learn all about it [here][3].
 
 ### Quickstart
 
